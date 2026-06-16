@@ -1,9 +1,11 @@
+import { LINKS } from "@/constants";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "../ui/button";
 
 function Footer() {
   return (
     <footer>
-      <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8 items-center">
+      <div className=" mx-auto container px-4 py-12 grid md:grid-cols-3 gap-8 items-center">
         {/* Left */}
         <div className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Walid Supr1.
@@ -13,26 +15,13 @@ function Footer() {
 
         {/* Center */}
         <div className="flex justify-center gap-6 text-sm font-medium">
-          <a
-            href="https://github.com"
-            target="_blank"
-            className="hover:text-foreground transition"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            className="hover:text-foreground transition"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="mailto:youremail@example.com"
-            className="hover:text-foreground transition"
-          >
-            Contact
-          </a>
+          {LINKS.map((l, idx) => (
+            <Button asChild variant={"link"} size={"sm"}>
+              <a className="capitalize" href={l.path} key={idx}>
+                {l.name}
+              </a>
+            </Button>
+          ))}
         </div>
 
         {/* Right */}

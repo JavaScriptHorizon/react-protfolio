@@ -1,14 +1,30 @@
-import Footer from "./components/footer";
-import Navbar from "./components/navbar";
-import { Home } from "./routes";
+import gsap from "gsap";
 
+import Footer from "./components/blocks/Footer";
+import Navbar from "./components/blocks/Navbar";
+import { About, Contact, Hero, Skills } from "./components/sections";
+
+import { ScrollSmoother, SplitText, ScrollTrigger } from "gsap/all";
+
+import "./App.css";
+import { useScrollSmoother } from "./animations";
+import CursorMouse from "./components/CursorMouse";
+
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
 function App() {
+  useScrollSmoother();
   return (
-    <main className="w-full min-h-dvh relative bg-[url(./pattern2.svg)] bg-center bg-cover overflow-hidden  container max-w-6xl bg-neutral-900 mx-auto border-x">
+    <main id="smooth-wrapper">
       <Navbar />
-      <Home />
-      <Footer />
+      <div id="smooth-content">
+        <Hero />
+        <Skills />
+        <About />
+        <Contact />
+        <Footer />
+      </div>
+      <CursorMouse />
     </main>
   );
 }

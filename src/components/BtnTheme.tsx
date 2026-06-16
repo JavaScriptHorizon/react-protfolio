@@ -1,7 +1,7 @@
 
 import { Moon, Sun } from "lucide-react";
-import { Button } from "./ui/button";
 import { useTheme } from "next-themes";
+import { Button } from "./ui/button";
 
 
 function BtnTheme() {
@@ -10,7 +10,7 @@ function BtnTheme() {
         setTheme(theme === "light" ? "dark" : "light")
       }
   return (
-    <Button size={"icon-lg"} className=" rounded-full" onClick={handleClick}>
+    <Button size={"icon-lg"}variant={"ghost"} className=" rounded-full" onClick={handleClick}>
         {theme === "light" ? <Moon  className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
     </Button>
   );
